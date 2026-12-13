@@ -1,0 +1,104 @@
+.print-root {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 80mm;
+  background: #fff;
+  color: #000;
+}
+
+.print-sheet {
+  background: #fff;
+  color: #000;
+  font-family: "Courier New", monospace;
+}
+
+.print-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.print-center {
+  text-align: center;
+}
+
+.print-bold {
+  font-weight: 700;
+}
+
+.print-big {
+  font-size: 15px;
+}
+
+.print-small {
+  font-size: 10px;
+}
+
+.print-divider {
+  border: 0;
+  border-top: 1px dashed #000;
+  margin: 5px 0;
+}
+
+@media print {
+  html[data-paper="80"] {
+    --paper-width: 80mm;
+    --content-width: 72mm;
+    --pad: 4mm;
+    --font-size: 12px;
+  }
+
+  html[data-paper="58"] {
+    --paper-width: 58mm;
+    --content-width: 52mm;
+    --pad: 3mm;
+    --font-size: 10px;
+  }
+
+  @page {
+    size: auto;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: var(--paper-width);
+    min-width: var(--paper-width);
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-root,
+  .print-root * {
+    visibility: visible !important;
+  }
+
+  .print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--paper-width);
+  }
+
+  .print-sheet {
+    width: var(--content-width);
+    padding: 2mm var(--pad);
+    font-size: var(--font-size);
+    line-height: 1.35;
+    page-break-after: always;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "pizza-peddler-desktop",
+  "version": "1.0.0",
+  "description": "Pizza Peddler POS",
+  "author": "Pizza Peddler",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.mjs",
+    "start": "electron .",
+    "dist": "node scripts/prepare.mjs && electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "in.pizzapeddler.pos",
+    "productName": "Pizza Peddler POS",
+    "asar": false,
+    "npmRebuild": true,
+    "directories": { "output": "release" },
+    "files": ["electron/**/*", "server-dist/**/*", "package.json"],
+    "extraResources": [{ "from": "client-dist", "to": "client-dist" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Pizza Peddler POS",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

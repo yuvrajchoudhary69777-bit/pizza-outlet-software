@@ -1,0 +1,16 @@
+{
+  "name": "pizza-peddler-pos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "seed": "npm --prefix server run seed",
+    "dev": "concurrently -k -n API,UI -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "backup": "npm --prefix server run backup --silent"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

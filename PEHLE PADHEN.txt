@@ -1,0 +1,109 @@
+PIZZA PEDDLER POS - AASAN GUIDE
+================================
+
+PEHLI BAAR (sirf ek baar):
+  1. "SETUP.bat" par double-click karein.
+  2. Jab "SETUP POORA HUA" likha aaye, window band kar dein.
+     (Internet chahiye. Node.js nahi hoga to wo khud nodejs.org khol dega.)
+
+PEHLI BAAR POS KHULNE PAR:
+  "Ye POS kaun se outlet par hai?" screen aayegi. Apna outlet (Mango / Dhatkidih ya naya) chunein,
+  address aur phone bharein, Save karein. Ye ek baar hi karna hai. Baad mein "Settings" se naam/address badal sakte hain.
+  Har bill ka number outlet ke code se shuru hoga, jaise MNG-1001.
+
+ROZ DUKAN KHOLTE WAQT:
+  1. "START-POS.bat" par double-click karein.
+  2. 10 second mein POS browser mein khul jayega.
+  3. Kaali window ko BAND MAT KAREIN (minimize kar sakte hain).
+
+DIN KA HISAAB (Day Close, left menu mein "Day Close"):
+  - Subah: counter ka cash gin kar "Opening cash" daalein, "Din shuru karein" dabayein. Jab tak ye nahi hota, upar peela strip dikhta hai.
+  - Raat ko (default 10 baje, Malik "Day Close" screen se kabhi bhi badal sakta hai): gallay ka cash gin kar "Closing cash" daalein.
+    App batayegi: hona chahiye = subah ka cash + aaj ki cash sale. Mil gaya to hara, kam/zyada ho to laal/peela, aur karan ek line mein likhna padega.
+  - Cash, UPI, Card, Zomato, Swiggy ka total alag dikhta hai. Cash galat gina ho to "Dobara daalein" se theek kar sakte hain.
+  - Head Office dashboard mein bhi har outlet ka "Din ka cash hisaab" dikhta hai (Supabase mein naya mirror.sql chalane ke baad).
+
+DUKAN BAND KARTE WAQT:
+  Kaali window ko close kar dein. Bas.
+
+BILL BANANE KA TAREEKA:
+  - Menu se item tap karein (dobara tap = quantity badhegi).
+  - Menu ya price badalna ho to left side ke "Menu" par jayein: price par click karke naya number likhein aur Enter dabayein.
+    Naya item "+ Naya item" se jodein. Purane bills ka price nahi badalta.
+    Pehli baar "Menu card load karo" dabayein, to Pizza Peddler ka poora menu aa jayega (sirf tab jab koi bill na bana ho).
+  - Bill banane se pehle customer ka NAAM aur 10 digit MOBILE likhna zaroori hai.
+    Jab tak dono sahi na ho, "Confirm & Print Bill" band rehta hai (naam likhein, mobile 6-9 se shuru).
+  - Item ki photo: left side "Menu" mein item ke aage camera wale box par dabayein. Bahut saari photo ek saath: neeche "Photos chunein"
+    (file ka naam item ke naam jaisa rakhein, jaise Margarita Cheese Pizza.jpg). Billing mein photo tez chalane ke liye chhupa bhi sakte hain.
+  - Delivery order mein customer ka poora ADDRESS likhna zaroori hai (ghar/flat, area, landmark). Address bill aur KOT par chhapta hai.
+    Takeaway/Dine in mein address optional hai ("+ Address jodein" par dabayein).
+  - Agar customer number dena hi na chahe: "Customer ne number nahi diya" par tick karein (naam phir bhi likhein).
+    Bill ban jayega, par ye gina jata hai. Malik ko Reports aur Head Office dashboard mein dikhta hai
+    ki kis outlet par kitne bill bina number ke bane. Bahut zyada ho to staff se baat karein.
+  - Zomato / Swiggy ka order: payment mein "ZOMATO" ya "SWIGGY" dabayein. Naam, mobile aur address zaroori nahi.
+    Inka paisa din ke hisaab mein cash/UPI se alag dikhta hai.
+  - Cash mein "Customer ne diye" daalein, wapas kitna dena hai wo dikh jayega.
+  - "Confirm & Print Bill" dabayein (ya keyboard par F9).
+  - Menu search ke liye keyboard par "/" dabayein.
+
+LOGIN AUR STAFF (PIN):
+  - POS kholte hi "Kaun hai?" screen aati hai. Apna naam dabayein, phir 4 ank ka PIN (screen ke number ya keyboard se).
+  - Pehli baar (ya is update ke baad): "Malik ka account" banega. Apna naam aur PIN rakhein.
+    Phir ek RECOVERY CODE dikhega (jaise AB12-CD34-EF56). Use KAGAZ PAR LIKHKAR sambhal kar rakhein. Ye dobara nahi dikhta.
+    Malik ka PIN bhool gaye to login screen par neeche "Malik ka PIN bhool gaye?" dabayein aur ye code likhein.
+  - Staff jodna: Malik ke login se left side "Staff" > "Naya staff". Naam, role (Cashier / Manager / Malik) chunein aur uska PIN banayein.
+    Kisi ka PIN bhool jaye to wahi "PIN badlo". Kaam chhod de to "Band karo" (naam purane bills mein rahega).
+  - Kaun kya kar sakta hai:
+      Cashier: bill banana, reprint, online order. Bill cancel aur bada discount Manager/Malik ki PIN se.
+      Manager: cashier ka sab + cancel, discount, menu/daam, stock, recipe, reports.
+      Malik:   sab kuch + Settings (GST, FSSAI) + Staff + Activity.
+  - Cashier ko kitna discount akele dene dena hai: "Staff" screen mein (shuru mein 10%). Isse zyada par Manager ki PIN poochhi jati hai.
+  - Counter chhodte waqt left side neeche "Lock" dabayein. Dusra staff apne naam se login karega, to bill par usi ka naam aayega.
+  - "Staff" screen ke neeche "Activity" mein dikhta hai kisne kab bill cancel kiya, daam badla, stock hataya, wagairah.
+  - Galat PIN 5 baar daalne par 30 second ruka jata hai.
+
+GST AUR FSSAI (Settings se, kuch code nahi chhoona):
+  1. Left side "Settings" kholein. Upar "Setup kitna pura" ki list dikhti hai, jo baaki hai wo laal rehta hai.
+  2. Outlet chunte hi (ya Settings mein "Certificate wala address aur FSSAI number bhar do" dabane par) address aur FSSAI aa jata hai.
+  3. "Bill par GST" mein apna type chunein: GST nahi lagta / GST lagta hai (CGST+SGST) / Composition.
+     GST lagta hai chunne par: kitna % (aam taur par 5), aur menu ke daam mein GST "pehle se shaamil hai" ya "upar se judega", ye chunein.
+     Phir GSTIN likhein (galat likha to Save par bata dega).
+  4. Daayein taraf ka sample bill saath-saath badalta hai, dekh lein ki sahi lag raha hai. Phir "Save karo".
+  5. Jab tak GST type nahi chunte, bill par GST nahi aata. Billing screen par peeli patti yaad dilati rehti hai.
+  - Purane bill par wahi GST dikhta hai jo us din tha, Settings badalne se purane bill nahi badalte.
+  - Aaj ka GST kitna laga: "Reports" mein "GST (aaj ka)".
+  - Hide kiya hua item ab stock aane ya bill cancel hone par apne aap wapas nahi dikhta. Sirf maal khatam hone par band hua item hi wapas aata hai.
+
+GALTI HO GAYI?
+  - Galat bill: "Orders" screen > bill kholein > "Cancel bill". Stock wapas jud jayega.
+  - Bill dobara chahiye: "Orders" > bill > "Reprint bill".
+  - Maal aaya: "Inventory" > "+ Stock in".
+  - Maal kharab / gir gaya: "Inventory" > "Wastage".
+  - Bill ka khana nikal gaya: "Orders" > bill > "Complete karo" dabayein. Orders screen mein "Chalu" sirf wo bill dikhata hai jo abhi complete nahi hue.
+
+ONLINE (WEBSITE) ORDER:
+  Website ka order apne aap stock se kat jata hai (Orders screen mein "website" likha dikhega).
+  Website ka total aur payment jaisa customer ne diya, wahi rakha jata hai. Address bill par aata hai.
+  Agar order mein koi item POS menu mein na mile, to order band nahi hota: upar laal/peela message aayega
+  ki kaunsa item nahi mila. Menu mein wo item theek karein, order apne aap aa jayega. Kuch bhi chhutega nahi.
+  Agar staff se accept karwana ho: server\.env mein WEBSITE_ORDERS_MODE=accept likhein, tab
+  upar "Online" button par laal number aayega aur "Accept & Print KOT" dabana hoga.
+
+HEAD OFFICE (DASHBOARD):
+  - Din ka hisaab mein Cash, UPI, Card aur Online paid alag-alag dikhte hain.
+  - "Kisne kitna bill banaya" mein har staff ka naam aur uska kul bill dikhta hai (naye bills se).
+  - Naya SQL (server\supabase\mirror.sql) Supabase mein ek baar dobara chalana hai. Pehle chala chuka ho to bhi koi nuksan nahi.
+    Tab tak billing par koi asar nahi, bas Head Office mein card aur naam wala hisaab nahi dikhega.
+
+BACKUP:
+  - START-POS.bat har baar chalne par apne aap backup leta hai ("backups" folder).
+  - Kabhi bhi alag se lene ke liye "BACKUP-DATA.bat" chalayein.
+  - "backups" folder ko pen drive / Google Drive mein copy karte rahein.
+
+PRINTER:
+  Thermal printer ko Windows ka default printer rakhein. Upar "80mm / 58mm" chunein.
+  Chrome ke print box mein Margins = None rakhein.
+
+POS NAHI KHUL RAHA?
+  - Upar laal patti dikhe: START-POS.bat dobara chalayein.
+  - Phir bhi na chale: kaali window ki aakhri line photo kheench kar bhej dein.

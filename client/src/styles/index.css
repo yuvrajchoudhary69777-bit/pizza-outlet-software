@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #EEDFC5;
+  color: #242424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pos-scrollbar {
+  scrollbar-color: #C4AE84 #F7EEDB;
+  scrollbar-width: thin;
+}
